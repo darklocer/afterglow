@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Radio, ScanLine, ShieldCheck, Users } from 'lucide-react';
 import LivePhotoWall from '../LivePhotoWall';
-import { useStore } from '../../store/EventStore';
+import { seedState } from '../../data/mock';
 
 const features = [
   { icon: Radio, title: 'Live on screen', body: 'New photos appear on the wall as soon as you approve them.' },
@@ -12,8 +12,7 @@ const features = [
 ];
 
 export default function WallSection() {
-  const { photos } = useStore();
-  const sample = useMemo(() => (photos['ananya-rahul'] ?? []).filter((p) => p.status === 'approved'), [photos]);
+  const sample = useMemo(() => (seedState().photos['ananya-rahul'] ?? []).filter((p) => p.status === 'approved'), []);
 
   return (
     <section id="features" className="mx-auto max-w-[1280px] px-5 pb-24 pt-8 sm:px-8 lg:pb-32">

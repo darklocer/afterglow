@@ -1,5 +1,5 @@
 import { Link, useLocation, useParams } from 'react-router-dom';
-import { CalendarDays, Clock, Images, MapPin, MonitorPlay, ShieldCheck, Smartphone, Users, Wand2 } from 'lucide-react';
+import { CalendarDays, Clock, Images, MapPin, MonitorPlay, ScanFace, ShieldCheck, Smartphone, Users, Wand2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import HostShell from '../components/HostShell';
 import StatsCard from '../components/StatsCard';
@@ -14,7 +14,7 @@ import { formatDate } from '../lib/format';
 export default function Dashboard() {
   const { eventId } = useParams();
   const { state } = useLocation();
-  const { setStatus, simulateGuestUpload, setEventStatus } = useStore();
+  const { setStatus, simulateGuestUpload, setEventStatus, setAutoApprove } = useStore();
   const { event, photos, stats } = useEvent(eventId);
   if (!event) return <NotFound what="event" />;
 
@@ -65,7 +65,26 @@ export default function Dashboard() {
                 <ShieldCheck size={18} className="mt-1 text-burgundy" />
                 <div>
                   <dt className="text-sm text-ink/55">Approval</dt>
-                  <dd className="mt-0.5">{event.autoApprove ? 'Photos go to the screen as soon as they’re uploaded' : 'You approve each photo before it reaches the screen'}</dd>
+                  <dd className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-2">
+                    <button
+                      role="switch"
+                      aria-checked={event.autoApprove}
+                      aria-label="Show new photos straight away"
+                      onClick={() => setAutoApprove(event.id, !event.autoApprove)}
+                      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors duration-300 ${event.autoApprove ? 'bg-wine' : 'bg-wine/25'}`}
+                    >
+                      <span className={`absolute left-1 top-1 h-5 w-5 rounded-full bg-cream shadow-soft transition-transform duration-300 ${event.autoApprove ? 'translate-x-5' : ''}`} />
+                    </button>
+                    <span>{event.autoApprove ? 'New photos go straight to the screen' : 'You approve each photo before it reaches the screen'}</span>
+                    {waiting.length > 0 && (
+                      <button
+                        onClick={() => setStatus(event.id, waiting.map((p) => p.id), 'approved')}
+                        className="text-sm font-medium text-wine underline decoration-gold decoration-2 underline-offset-4 hover:text-burgundy"
+                      >
+                        Approve all {waiting.length} waiting
+                      </button>
+                    )}
+                  </dd>
                 </div>
               </div>
             </dl>
@@ -79,6 +98,9 @@ export default function Dashboard() {
               </Button>
               <Button to={`/events/${event.id}/moderation`} variant="secondary" size="sm">
                 <Images size={16} /> Review photos
+              </Button>
+              <Button to={`/events/${event.id}/gallery`} variant="secondary" size="sm">
+                <ScanFace size={16} /> Guest gallery
               </Button>
               <label className="ml-auto flex items-center gap-2 text-sm text-ink/65">
                 Status

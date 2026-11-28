@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, MapPin } from 'lucide-react';
+import { Check, MapPin, ScanFace } from 'lucide-react';
 import Photo from '../components/Photo';
 import PhotoUploader from '../components/PhotoUploader';
 import Button from '../components/Button';
@@ -10,6 +10,7 @@ import NotFound from './NotFound';
 import { useEvent, useStore } from '../store/EventStore';
 import { typeById } from '../data/eventTypes';
 import { photoSrcs } from '../data/photos';
+import { rememberUploads } from '../lib/mine';
 import { formatDate } from '../lib/format';
 
 const NAME_KEY = 'afterglow:guest-name';
@@ -38,7 +39,8 @@ export default function Guest() {
   };
 
   const onSubmit = (uploaded) => {
-    addPhotos(event.id, uploaded, event.requireName ? name.trim() : 'Guest');
+    const ids = addPhotos(event.id, uploaded, event.requireName ? name.trim() : 'Guest');
+    rememberUploads(event.id, ids);
     setSent((n) => n + uploaded.length);
   };
 
@@ -75,7 +77,12 @@ export default function Guest() {
                   {sent} photo{sent === 1 ? '' : 's'} shared with {event.host}.{' '}
                   {event.autoApprove ? 'They’re on their way to the big screen.' : 'They’ll appear on the big screen once the host approves them.'}
                 </p>
-                <Button className="mt-8" onClick={() => setSent(0)}>Add more photos</Button>
+                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                  <Button onClick={() => setSent(0)}>Add more photos</Button>
+                  <Button to={`/events/${event.id}/gallery`} variant="secondary">
+                    <ScanFace size={18} /> Find my photos
+                  </Button>
+                </div>
               </motion.div>
             ) : needName ? (
               <motion.form
@@ -103,13 +110,19 @@ export default function Guest() {
               </motion.form>
             ) : (
               <motion.div key="upload" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}>
-                <PhotoUploader onSubmit={onSubmit} />
+                <PhotoUploader onSubmit={onSubmit} eventId={event.id} />
               </motion.div>
             )}
           </AnimatePresence>
         </div>
 
-        <p className="mt-12 text-center text-sm text-ink/45">Photos go to {event.host}. No account needed.</p>
+        <Link
+          to={`/events/${event.id}/gallery`}
+          className="mt-10 flex items-center justify-center gap-2 rounded-full border border-wine/20 px-5 py-3.5 text-[15px] font-medium text-wine transition-colors hover:bg-wine/5"
+        >
+          <ScanFace size={18} /> See all photos and find yourself
+        </Link>
+        <p className="mt-6 text-center text-sm text-ink/45">Photos go to {event.host}. No account needed.</p>
       </main>
     </div>
   );

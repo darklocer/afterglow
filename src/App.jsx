@@ -5,6 +5,9 @@ import NewEvent from './pages/NewEvent';
 import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Guest from './pages/Guest';
+import Gallery from './pages/Gallery';
+import Editor from './pages/Editor';
+import Collage from './pages/Collage';
 import Moderation from './pages/Moderation';
 import Display from './pages/Display';
 import Events from './pages/Events';
@@ -36,6 +39,9 @@ export default function App() {
         <Route path="/events/register" element={<Register />} />
         <Route path="/events/:eventId" element={<Dashboard />} />
         <Route path="/events/:eventId/guest" element={<Guest />} />
+        <Route path="/events/:eventId/gallery" element={<Gallery />} />
+        <Route path="/events/:eventId/edit/:photoId" element={<Editor />} />
+        <Route path="/events/:eventId/collage" element={<Collage />} />
         <Route path="/events/:eventId/moderation" element={<Moderation />} />
         <Route path="/events/:eventId/display" element={<Display />} />
         <Route path="/signin" element={<SignIn />} />

@@ -206,7 +206,7 @@ export default function RegistrationWizard({ type }) {
             <div className="space-y-9">
               <div>
                 <h1 className="text-[clamp(2.4rem,5vw,3.6rem)] font-medium leading-[1.02] text-wine">Make it yours</h1>
-                <p className="mt-3 text-lg text-ink/70">You can change any of this later from your dashboard.</p>
+                <p className="mt-3 text-lg text-ink/70">You can switch photo approval on or off later from your dashboard.</p>
               </div>
 
               <fieldset>

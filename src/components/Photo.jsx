@@ -19,7 +19,7 @@ function artFor(seed) {
  * <Photo srcs={[...]} /> tries each source in order, fades the image in once
  * loaded, and keeps a gradient underneath if everything fails.
  */
-export default function Photo({ srcs, seed = 'photo', alt = '', className = '', imgClassName = '', style, eager = false }) {
+export default function Photo({ srcs, seed = 'photo', alt = '', className = '', imgClassName = '', style, eager = false, fit = 'cover' }) {
   const list = useMemo(() => (Array.isArray(srcs) ? srcs : [srcs]).filter(Boolean), [srcs]);
   const key = list.join('|');
   const [idx, setIdx] = useState(0);
@@ -46,7 +46,7 @@ export default function Photo({ srcs, seed = 'photo', alt = '', className = '', 
             setLoaded(false);
             setIdx((i) => i + 1);
           }}
-          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ${
+          className={`absolute inset-0 h-full w-full ${fit === 'contain' ? 'object-contain' : 'object-cover'} transition-opacity duration-700 ${
             loaded ? 'opacity-100' : 'opacity-0'
           } ${imgClassName}`}
         />

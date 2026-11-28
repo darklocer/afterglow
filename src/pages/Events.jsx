@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus } from 'lucide-react';
@@ -10,7 +11,8 @@ import { typeById } from '../data/eventTypes';
 import { STATUS_LABEL, formatDate } from '../lib/format';
 
 export default function Events() {
-  const { events, photos, resetDemo } = useStore();
+  const { events, photos, resetDemo, live, ensureAll } = useStore();
+  useEffect(() => ensureAll(), [ensureAll]);
 
   return (
     <div className="min-h-screen bg-cream">
@@ -58,10 +60,18 @@ export default function Events() {
           })}
         </ul>
 
-        <p className="mt-10 text-sm text-ink/50">
-          Events and photos are stored in this browser for the demo.{' '}
-          <button onClick={resetDemo} className="underline decoration-wine/30 underline-offset-4 hover:text-wine">Reset sample data</button>
-        </p>
+        {events.length === 0 && (
+          <p className="mt-12 rounded-[28px] border border-dashed border-wine/25 px-6 py-16 text-center text-ink/65">
+            No events yet. Create your first one to get a QR code for your guests.
+          </p>
+        )}
+
+        {!live && (
+          <p className="mt-10 text-sm text-ink/50">
+            Events and photos are stored in this browser for the demo.{' '}
+            <button onClick={resetDemo} className="underline decoration-wine/30 underline-offset-4 hover:text-wine">Reset sample data</button>
+          </p>
+        )}
       </main>
       <SiteFooter />
     </div>

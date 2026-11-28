@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Camera, Check, ImagePlus, Plus, UploadCloud, X } from 'lucide-react';
 import Button from './Button';
-import { uploadPhoto } from '../api/mockApi';
+import { uploadPhoto } from '../api/upload';
 
 const MAX_FILES = 24;
 const uid = () => Math.random().toString(36).slice(2, 9);
@@ -33,7 +33,7 @@ function Ring({ value }) {
  * Pick, preview and send photos. `onSubmit(uploaded)` receives
  * [{ srcs }] once every file has been uploaded.
  */
-export default function PhotoUploader({ onSubmit, disabled = false }) {
+export default function PhotoUploader({ onSubmit, eventId, disabled = false }) {
   const [items, setItems] = useState([]);
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
@@ -80,7 +80,7 @@ export default function PhotoUploader({ onSubmit, disabled = false }) {
         const it = queue[index++];
         patch(it.id, { status: 'uploading', progress: 0 });
         try {
-          const res = await uploadPhoto(it.file, (p) => patch(it.id, { progress: p }));
+          const res = await uploadPhoto(it.file, (p) => patch(it.id, { progress: p }), eventId);
           uploaded.push(res);
           patch(it.id, { status: 'done', progress: 100 });
         } catch (err) {
