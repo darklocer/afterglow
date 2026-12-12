@@ -46,6 +46,7 @@ Scripts: `npm run dev` (vite), `npm run build`, `npm run preview`. JavaScript on
 | `/events/:eventId` | Dashboard | Host overview, stats, QR, approval switch, queue |
 | `/events/:eventId/guest` | Guest | Mobile upload page for guests |
 | `/events/:eventId/gallery` | Gallery | Guest gallery + face search |
+| `/events/:eventId/invite` | Invite | Public invitation page guests land on (details + buttons to upload, gallery, calendar) |
 | `/events/:eventId/edit/:photoId` | Editor | Photo editor (sliders, looks, rotate/flip, download) |
 | `/events/:eventId/collage` | Collage | Collage maker (formats, layouts, download) |
 | `/events/:eventId/moderation` | Moderation | Host photo review |
@@ -76,12 +77,13 @@ src/
     useFaceSearch.js  React hook around faces.js
     mine.js           remembers which photo ids THIS browser uploaded
     format.js         formatDate, guestLink, etc.
+    invite.js         invitation message text, invite link, copy helper, .ics calendar file
     imageEdit.js      photo editing engine (per-pixel canvas pipeline)
     collage.js        collage formats, layouts, canvas drawing
-  pages/              Landing NewEvent Register Dashboard Guest Gallery Editor Collage Moderation Display Events SignIn NotFound
+  pages/              Landing NewEvent Register Dashboard Guest Gallery Editor Collage Invite Moderation Display Events SignIn NotFound
   components/         Button EventCard EventCircle EventSelector FindMeSheet HeroOrbit HostShell Lightbox
                       LivePhotoWall Logo Photo PhotoGrid PhotoModeration PhotoQueue PhotoUploader
-                      QRCodeCard RegistrationWizard SiteFooter SiteNav StatsCard
+                      QRCodeCard InviteCard RegistrationWizard SiteFooter SiteNav StatsCard
     landing/          FinalCta HowItWorks Occasions StorySection WallSection
 public/
   favicon.svg, icons.svg
@@ -154,6 +156,14 @@ Both run fully in the browser on `<canvas>`. **No backend, nothing uploaded; res
 - **Image loading limit:** both use `loadImage` from `lib/faces.js` (crossOrigin=anonymous). Remote stock demo photos (loremflickr) may be blocked by CORS; the editor then shows "can't be edited" and the collage shows grey cells with a notice. Guest-uploaded photos (data-URLs) always work. **[UNVERIFIED]** how many stock demo photos load online.
 - **Verification:** headless Chrome script passed 18/18 (editor sliders change pixels as expected, saturation -100 is grey, rotate swaps dimensions, download is a JPEG, reset restores; collage picker, all 4 format sizes, layout switching, JPEG download, no page errors). **Not tested:** real phones, Safari, very large photos, the Share button.
 - `npm run lint` shows 2 pre-existing errors in `FindMeSheet.jsx` (rules-of-hooks, `useSource`) and several warnings; build passes. Not introduced by this work, not yet investigated.
+
+### 8.5 Invitations (replaces "QR code first" on the host dashboard)
+**Why:** hosts (and people trying the demo) were confused by a QR code on the host page. The primary way to reach guests is now an invitation they receive as a message; the QR code is only for guests already at the venue.
+- **Dashboard** (`components/InviteCard.jsx`, used by `Dashboard.jsx` instead of the old QR card): shows a preview of the invitation, an editable message (built by `inviteMessage(event)` in `lib/invite.js`: name, host, date, location, description up to 240 chars, and the link), buttons for WhatsApp (`https://wa.me/?text=`), Email (`mailto:`), Text message (`sms:`), and "More apps" (Web Share API, shown only where `navigator.share` exists; otherwise "Copy message"), plus Copy link. The message follows event edits until the host edits the text by hand. The QR code (`QRCodeCard` with the new `bare` prop) sits in a collapsed "QR code for the venue" section and still points to the **guest upload page**, not the invitation.
+- **Invitation page** (`pages/Invite.jsx`, `/events/:eventId/invite`): public, no site navigation. Shows "You're invited", name, host, date, location, description, then "Add your photos" (to `/guest`), "See the photos" (to `/gallery`) and "Add to my calendar" (downloads an all-day `.ics` made by `icsFor`, no time-of-day field exists on events). For `status: 'ended'` events the upload button and calendar link are hidden. Unknown id shows NotFound ("invitation").
+- **Known limit:** the site is a single-page app, so a link pasted into WhatsApp shows the site's generic title/image preview, not the event's. That is why the message text itself carries the event details. Per-event link previews would need server-side rendering or a Vercel edge function (not built).
+- **Verification:** headless Chrome script passed 15/15 in demo mode (message contents, WhatsApp/Email/SMS links, QR collapsed then opens, editing the message changes the sent text, invitation page content on a phone-sized screen, calendar file valid, both buttons lead to the right pages, ended event, unknown id, no page errors). **Not tested:** real WhatsApp/Email/SMS apps opening, the native share sheet, live mode (Supabase) for this page, importing the .ics into an actual calendar.
+- Fixed during build: the invitation card was hidden under the header photo because positioned elements paint above non-positioned ones; the card has `relative z-10`.
 
 ## 9. Known limitations / honesty list
 

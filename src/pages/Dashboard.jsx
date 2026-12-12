@@ -3,7 +3,7 @@ import { CalendarDays, Clock, Images, MapPin, MonitorPlay, ScanFace, ShieldCheck
 import { motion } from 'framer-motion';
 import HostShell from '../components/HostShell';
 import StatsCard from '../components/StatsCard';
-import QRCodeCard from '../components/QRCodeCard';
+import InviteCard from '../components/InviteCard';
 import PhotoQueue from '../components/PhotoQueue';
 import Button from '../components/Button';
 import NotFound from './NotFound';
@@ -30,7 +30,7 @@ export default function Dashboard() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8 rounded-2xl border border-gold/50 bg-ivory px-5 py-4 text-[15px] text-ink/80"
         >
-          Your event is ready. Share the QR code or link with your guests, then open the screen when you’re set up.
+          Your event is ready. Send your guests the invitation (on the right), then open the screen when you’re set up.
         </motion.div>
       )}
 
@@ -140,7 +140,7 @@ export default function Dashboard() {
         </div>
 
         <aside className="space-y-6">
-          <QRCodeCard event={event} />
+          <InviteCard event={event} />
           <div className="rounded-[24px] border border-wine/15 bg-ivory p-5">
             <p className="font-display text-2xl font-medium text-wine">Try it live</p>
             <p className="mt-1.5 text-sm leading-relaxed text-ink/65">

@@ -6,6 +6,7 @@ import Register from './pages/Register';
 import Dashboard from './pages/Dashboard';
 import Guest from './pages/Guest';
 import Gallery from './pages/Gallery';
+import Invite from './pages/Invite';
 import Editor from './pages/Editor';
 import Collage from './pages/Collage';
 import Moderation from './pages/Moderation';
@@ -40,6 +41,7 @@ export default function App() {
         <Route path="/events/:eventId" element={<Dashboard />} />
         <Route path="/events/:eventId/guest" element={<Guest />} />
         <Route path="/events/:eventId/gallery" element={<Gallery />} />
+        <Route path="/events/:eventId/invite" element={<Invite />} />
         <Route path="/events/:eventId/edit/:photoId" element={<Editor />} />
         <Route path="/events/:eventId/collage" element={<Collage />} />
         <Route path="/events/:eventId/moderation" element={<Moderation />} />

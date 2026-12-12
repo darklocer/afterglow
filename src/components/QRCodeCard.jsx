@@ -3,7 +3,8 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Check, Copy, ExternalLink } from 'lucide-react';
 import { guestLink } from '../lib/format';
 
-export default function QRCodeCard({ event }) {
+// `bare` drops the card frame, for when it sits inside another card.
+export default function QRCodeCard({ event, bare = false }) {
   const [copied, setCopied] = useState(false);
   const link = guestLink(event.id);
 
@@ -23,7 +24,7 @@ export default function QRCodeCard({ event }) {
   };
 
   return (
-    <div className="rounded-[28px] border border-wine/15 bg-ivory p-6">
+    <div className={bare ? '' : 'rounded-[28px] border border-wine/15 bg-ivory p-6'}>
       <div className="mx-auto w-fit rounded-2xl border border-wine/10 bg-white p-4">
         <QRCodeSVG value={link} size={176} fgColor="#3B0D18" bgColor="#ffffff" level="M" />
       </div>
@@ -47,7 +48,7 @@ export default function QRCodeCard({ event }) {
         rel="noreferrer"
         className="mt-4 flex items-center justify-center gap-2 text-sm font-medium text-wine underline decoration-gold underline-offset-4"
       >
-        Preview the guest page <ExternalLink size={14} />
+        Open the photo upload page <ExternalLink size={14} />
       </a>
     </div>
   );

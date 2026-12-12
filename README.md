@@ -34,3 +34,7 @@ Both run in the browser and download a JPEG. Nothing is uploaded.
 - Editor: open a photo in the gallery, tap Edit (`/events/:eventId/edit/:photoId`). Code: `src/pages/Editor.jsx`, `src/lib/imageEdit.js` (add a slider by adding an entry to `CONTROLS` and handling it in `applyAdjust`).
 - Collage: "Make a collage" in the gallery (`/events/:eventId/collage`). Code: `src/pages/Collage.jsx`, `src/lib/collage.js` (formats in `FORMATS`, layouts in `LAYOUTS`).
 - Sample stock photos from outside sites may be blocked from editing; photos guests upload always work.
+
+## Invitations
+
+The host dashboard sends guests an invitation (WhatsApp, email, text or copy), which opens `/events/:eventId/invite` with the event details and a button to the photo upload page. The QR code is kept for the venue. Code: `src/components/InviteCard.jsx`, `src/pages/Invite.jsx`, `src/lib/invite.js`.
